@@ -1,0 +1,358 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff0f5;
+  color: #444;
+}
+
+/* HEADER */
+
+.header {
+  background: linear-gradient(135deg, #ec4899, #be185d);
+  color: white;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.header h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 14px;
+}
+
+.wifi-link {
+  background: white;
+  color: #be185d;
+  text-decoration: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+  width: 90%;
+  max-width: 1400px;
+  margin: 30px auto;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 22px;
+  align-items: start;
+}
+
+.main-content {
+  min-width: 0;
+}
+
+/* STATUS */
+
+.status-panel,
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(190, 24, 93, 0.08);
+}
+
+.status-panel h2,
+.panel h2 {
+  color: #be185d;
+  margin-bottom: 15px;
+}
+
+#connectionStatus {
+  color: #777;
+}
+
+/* SENSOR CARDS */
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.sensor-card {
+  padding: 30px;
+  border-radius: 14px;
+  color: white;
+}
+
+.temperature {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+}
+
+.humidity {
+  background: linear-gradient(135deg, #c084fc, #9333ea);
+}
+
+.sensor-card h3 {
+  font-size: 19px;
+}
+
+.reading {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 18px 0;
+}
+
+.unit {
+  font-size: 22px;
+}
+
+/* GRAPH */
+
+canvas {
+  width: 100% !important;
+  max-height: 380px;
+}
+
+/* DATE INPUTS */
+
+label {
+  display: block;
+  margin: 12px 0 8px;
+  font-weight: bold;
+}
+
+input[type="date"] {
+  padding: 10px;
+  border: 1px solid #f9a8d4;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  max-width: 100%;
+  color: #831843;
+  background: #fff0f5;
+}
+
+/* TABLE */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 450px;
+}
+
+th,
+td {
+  padding: 13px;
+  border-bottom: 1px solid #fbcfe8;
+  text-align: center;
+}
+
+th {
+  background: #db2777;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background: #fff1f7;
+}
+
+/* RIGHT SIDEBAR */
+
+.sidebar {
+  min-width: 0;
+}
+
+.relay-section {
+  position: sticky;
+  top: 20px;
+}
+
+.relay-description {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* LED CARDS */
+
+.relay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 17px;
+}
+
+.relay-card {
+  background: #fff1f7;
+  border: 1px solid #fbcfe8;
+  border-radius: 12px;
+  padding: 25px 18px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.relay-card:hover {
+  border-color: #ec4899;
+  transform: translateY(-3px);
+}
+
+.led-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.relay-card h3 {
+  color: #be185d;
+  margin-bottom: 10px;
+}
+
+.relay-card p {
+  margin-bottom: 15px;
+  color: #777;
+  font-size: 13px;
+}
+
+/* LED STATUS */
+
+.led-status {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.led-status.on {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.led-status.off {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* BUTTONS */
+
+button {
+  display: block;
+  width: 100%;
+  border: none;
+  background: #db2777;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #be185d;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* RELAY MESSAGE */
+
+#relayMessage {
+  margin-top: 15px;
+  color: #be185d;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #831843;
+  color: white;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: 15px;
+  }
+
+  .sensor-card {
+      padding: 23px;
+  }
+
+  .reading {
+      font-size: 40px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .header {
+      flex-direction: column;
+      align-items: flex-start;
+  }
+
+  .header h1 {
+      font-size: 21px;
+  }
+
+  .dashboard-layout {
+      grid-template-columns: 1fr;
+  }
+
+  .sensor-grid {
+      grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+      order: 2;
+  }
+
+  .relay-section {
+      position: static;
+  }
+
+  .relay-grid {
+      grid-template-columns: 1fr;
+  }
+
+  .sensor-card {
+      padding: 23px;
+  }
+
+  .reading {
+      font-size: 40px;
+  }
+
+  .container {
+      width: 94%;
+  }
+
+  .panel,
+  .status-panel {
+      padding: 18px;
+  }
+}

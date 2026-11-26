@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kimberly ESP32 WiFi Manager</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 35px 28px;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(180, 70, 120, 0.22);
+      text-align: center;
+    }
+
+    .wifi-icon {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 25px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      color: #c02670;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #f3b5d1;
+      border-radius: 11px;
+      outline: none;
+      font-size: 15px;
+      background: #fff8fb;
+    }
+
+    input:focus {
+      border-color: #e83e8c;
+      box-shadow: 0 0 5px rgba(232, 62, 140, 0.25);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff758c, #e83e8c);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(232, 62, 140, 0.3);
+    }
+
+    .info {
+      margin-top: 25px;
+      padding: 15px;
+      background: #fff0f6;
+      border-radius: 12px;
+      color: #8f3763;
+      font-size: 13px;
+      line-height: 1.7;
+      text-align: left;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: #999;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="wifi-icon">📶</div>
+
+    <h1>ESP32 WiFi Manager</h1>
+
+    <p class="subtitle">
+      Welcome to Kimberly's ESP32 WiFi Configuration
+      <br>
+      Please enter your WiFi credentials below.
+    </p>
+
+    <form action="/save" method="POST">
+
+      <div class="input-group">
+        <label for="ssid">WiFi Network Name (SSID)</label>
+        <input
+          type="text"
+          id="ssid"
+          name="ssid"
+          placeholder="Enter your WiFi name"
+          required
+        >
+      </div>
+
+      <div class="input-group">
+        <label for="pass">WiFi Password</label>
+        <input
+          type="password"
+          id="pass"
+          name="pass"
+          placeholder="Enter your WiFi password"
+          required
+        >
+      </div>
+
+      <button type="submit">Save & Connect</button>
+
+    </form>
+
+    <div class="info">
+      <strong>How it works:</strong><br>
+      1. Enter your WiFi network name.<br>
+      2. Enter your WiFi password.<br>
+      3. Click Save & Connect.<br>
+      4. Wait for the ESP32 to restart and connect.
+    </div>
+
+    <div class="footer">
+      ESP32 DHT11 Firebase Monitor
+      <br>
+      Designed for Kimberly 💗
+    </div>
+
+  </div>
+
+</body>
+</html>

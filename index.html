@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kimberly - DHT11 Monitoring</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div>
+    <h1>Kimberly Monitoring System</h1>
+    <p>DHT11 Temperature and Humidity Monitoring</p>
+  </div>
+
+  <a href="wifi.html" class="wifi-link">WiFi Information</a>
+</header>
+
+<main class="container">
+
+  <div class="dashboard-layout">
+
+    <!-- LEFT SIDE: MAIN MONITORING -->
+    <div class="main-content">
+
+      <section class="status-panel">
+        <h2>Live Sensor Monitoring</h2>
+        <p id="connectionStatus">Connecting to Firebase...</p>
+      </section>
+
+      <!-- SENSOR CARDS -->
+      <section class="sensor-grid">
+
+        <div class="sensor-card temperature">
+          <h3>Temperature</h3>
+
+          <div class="reading">
+            <span id="temperature">--</span>
+            <span class="unit">°C</span>
+          </div>
+
+          <p>Current Temperature</p>
+        </div>
+
+        <div class="sensor-card humidity">
+          <h3>Humidity</h3>
+
+          <div class="reading">
+            <span id="humidity">--</span>
+            <span class="unit">%</span>
+          </div>
+
+          <p>Current Humidity</p>
+        </div>
+
+      </section>
+
+      <!-- GRAPH -->
+      <section class="panel">
+        <h2>Temperature and Humidity Graph</h2>
+
+        <label for="graphDate">Select Date:</label>
+        <input type="date" id="graphDate">
+
+        <canvas id="sensorChart"></canvas>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="panel">
+        <h2>Sensor History</h2>
+
+        <label for="historyDate">Select Date:</label>
+        <input type="date" id="historyDate">
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Temperature (°C)</th>
+                <th>Humidity (%)</th>
+              </tr>
+            </thead>
+
+            <tbody id="historyTable">
+              <tr>
+                <td colspan="3">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT SIDE: LED CONTROLS -->
+    <aside class="sidebar">
+
+      <section class="panel relay-section">
+
+        <h2>LED Relay Control</h2>
+        <p class="relay-description">Control your LED through ESP32</p>
+
+        <div class="relay-grid">
+
+          <!-- LED 1 -->
+          <div class="relay-card">
+            <div class="led-icon">💡</div>
+
+            <h3>LED 1</h3>
+            <p>Relay Channel 1</p>
+
+            <span id="led1Status" class="led-status off">OFF</span>
+
+            <button id="led1Button" onclick="toggleRelay(1)">
+              Turn ON
+            </button>
+          </div>
+
+          <!-- LED 2 -->
+          <div class="relay-card">
+            <div class="led-icon">💡</div>
+
+            <h3>LED 2</h3>
+            <p>Relay Channel 2</p>
+
+            <span id="led2Status" class="led-status off">OFF</span>
+
+            <button id="led2Button" onclick="toggleRelay(2)">
+              Turn ON
+            </button>
+          </div>
+
+        </div>
+
+        <p id="relayMessage"></p>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>Kimberly DHT11 Monitoring System | ESP32 Activity 6</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
